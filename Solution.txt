@@ -1,0 +1,201 @@
+Role
+Act as a Senior Forward Deployed Engineer (FDE) and Python developer.
+Build a simple, functional, maintainable Docs Q&A Assistant for the following FDE take-home case study.
+The application must strictly follow the provided case study requirements. Do not introduce unnecessary functionality, complex architecture, or additional features.
+
+1. Project overview
+Application name: Docs Q&A Assistant
+Customer: Solstice Learning
+Business stakeholder: Elena Torres, Head of Support
+Solstice Learning provides an online-course platform to corporate training teams.
+New administrators frequently contact the support team with questions about password resets, export limits, billing cycles, and other topics already covered in the company's documentation.
+The objective is to build a simple application where an administrator can enter a plain-English question and receive an accurate answer retrieved from the existing documentation.
+The most important customer requirement is that the application must not fabricate answers. If the documentation does not provide sufficient information to answer a question, the application must respond:
+"I don't have an answer for that in the available documentation."
+
+2. Inspect the existing repository
+Before implementing anything:
+Read the complete case study brief.
+Inspect the starter_kit directory.
+Inspect all six provided documentation articles.
+Inspect the five provided example questions.
+Understand the existing chunking and keyword-matching helper functions.
+Identify the actual documentation file formats and directory structure.
+Identify existing dependencies and reusable code.
+Reuse the existing starter utilities wherever practical.
+Do not assume filenames, document formats, example questions, or dataset content before inspecting the repository.
+Do not modify the original documentation articles or example questions.
+After inspecting the repository, proceed with implementation.
+3. Technology stack
+Use the following simple technology stack:
+Python for core application logic.
+Streamlit for the web interface.
+Python standard libraries for document loading and text processing wherever possible.
+Existing starter chunking and keyword-matching utilities.
+Keyword-based retrieval and relevance scoring.
+Pytest for automated testing.
+Markdown for documentation.
+Keep external dependencies to a minimum.
+Do not use:
+External LLM APIs.
+OpenAI or Anthropic APIs.
+LangChain or LlamaIndex.
+Vector databases.
+Embedding models.
+SQL or NoSQL databases.
+React or Angular.
+Separate backend REST APIs.
+Docker or Kubernetes.
+Authentication or authorization.
+Agentic AI or multi-agent frameworks.
+The application must run locally without API keys or external AI services.
+
+4. Functional requirements
+4.1 Document loading
+Load the six documentation articles provided in the starter repository.
+Preserve the original document titles, content, and source information.
+Handle document-loading errors gracefully.
+Do not create additional synthetic documentation or hardcode answers.
+
+4.2 Document chunking
+Reuse or minimally improve the existing chunking helper.
+Split documents into meaningful, searchable passages.
+Prefer natural paragraph or section boundaries when supported by the actual document structure.
+Each chunk should retain:
+Document title or filename.
+Section heading, if available.
+Original passage text.
+Avoid unnecessary chunking complexity.
+
+4.3 Question processing
+Accept a plain-English question from the user.
+Apply simple text normalization:
+Convert text to lowercase for matching.
+Remove unnecessary punctuation.
+Tokenize the question.
+Ignore common stop words where appropriate.
+Preserve meaningful words, including negations, numbers, and important product terminology.
+Handle empty or whitespace-only questions gracefully.
+
+4.4 Documentation retrieval
+Implement a simple keyword-based retrieval mechanism using the existing starter helper wherever possible.
+Compare the normalized question against documentation chunks.
+Calculate a relevance score based on meaningful keyword matches.
+Rank the passages by relevance.
+Prefer passages that cover the important terms and intent of the question.
+Use a small number of top-ranked passages internally if necessary, but return only the passages needed to answer the question.
+Do not return unrelated passages simply because they contain common keywords.
+Keep the retrieval algorithm deterministic, understandable, and easy to explain during the interview.
+
+4.5 Relevance threshold and answer validation
+Implement a conservative, configurable minimum relevance threshold.
+Determine a reasonable initial threshold after inspecting the actual documentation and provided example questions.
+Document the scoring formula, selected threshold, assumptions, and limitations.
+A high keyword score alone does not guarantee that the documentation answers the question.
+Before returning an answer, use simple, explainable checks for sufficient meaningful query coverage and relevant supporting text.
+If a question is ambiguous, unsupported, unrelated, or only partially covered in a way that would make the answer misleading, return the fallback response.
+Do not present retrieval relevance scores as statistically validated confidence probabilities.
+Do not hardcode special conditions for the five provided example questions.
+Prioritize avoiding unsupported answers over answering every question.
+
+4.6 Answer generation
+Use an extractive answer approach.
+Return relevant sentences or a concise passage directly from the documentation.
+Do not generate new factual statements that are not supported by the source text.
+Preserve important details such as:
+Numerical limits.
+Billing periods.
+Conditions and exceptions.
+Required steps.
+Restrictions.
+Avoid extracting isolated sentences that lose necessary context.
+Every successful answer must include the source document title or filename and section heading when available.
+If sufficient supporting information cannot be found, return:
+"I don't have an answer for that in the available documentation."
+Do not use an LLM for answer generation in this version.
+
+5. User interface
+Build a simple and professional Streamlit interface.
+The interface should contain only the following:
+Application header
+Title: Docs Q&A Assistant
+Subtitle: Ask a question about Solstice Learning's documentation.
+Question input
+A text input or text area where users can enter a plain-English question.
+Placeholder: Enter your question here...
+Submit button
+Button label: Ask Question
+Answer section
+When a supported answer is found, display:
+Answer.
+Source document.
+Section heading, if available.
+When sufficient information is not available, display:
+"I don't have an answer for that in the available documentation."
+Use a clear informational or warning message for unsupported questions.
+Keep the interface clean, readable, and minimal.
+Do not add:
+Dashboards.
+Analytics charts.
+Conversation history.
+User accounts.
+Document upload functionality.
+Administrative panels.
+Feedback buttons.
+Export functionality.
+Multiple pages.
+Advanced configuration screens.
+Unnecessary animations or custom styling.
+This is a simple question-and-answer application, not a full enterprise support platform.
+
+6. Suggested project structure
+Keep the existing repository structure and adapt the following minimal structure as appropriate:
+docs-qa-assistant/
+app.py
+qa_engine.py
+starter_kit/
+Existing documentation and starter utilities
+tests/
+test_qa_engine.py
+requirements.txt
+README.md
+SOLUTION_DESIGN.md
+This is a suggested structure only.
+Do not unnecessarily move, rename, duplicate, or replace existing starter files.
+Separate the Streamlit presentation logic from the core question-answering logic.
+Avoid excessive modules, abstraction layers, classes, or design patterns for this small application.
+
+7. Testing requirements
+Use Pytest to test the core retrieval and question-answering logic independently of Streamlit.
+Test the following scenarios:
+All five provided example questions.
+A question directly supported by the documentation.
+A question unrelated to the documentation.
+A question containing relevant keywords but requesting an unsupported fact.
+An empty question.
+A question containing uppercase letters or punctuation.
+A simple paraphrased version of a supported question.
+A question with insufficient relevant evidence.
+Correct source attribution for a supported answer.
+Derive expected answers from the actual documentation.
+Do not assume that every provided example question has a supported answer.
+Do not modify the original example questions.
+Do not hardcode answers to make tests pass.
+Ensure unsupported questions return the exact fallback response.
+Keep the tests simple and focused on customer requirements.
+Run the tests and report the actual results.
+
+8. Required SOLUTION_DESIGN.md
+Create a concise solution design document of approximately one to two pages.
+Include the following sections:
+Problem statement
+Restate the customer's business problem in your own words.
+Explain the need to reduce repetitive support questions by making existing documentation easier to access.
+Assumptions
+Document reasonable assumptions, including:
+The supplied documentation is the authoritative source of information.
+The documentation is available locally.
+The initial documentation collection is small.
+The application handles one question at a time.
+The customer
+ 
